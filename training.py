@@ -68,14 +68,18 @@ def train(training_pair_set, encoder, decoder, encoder_optimizer, decoder_optimi
 
 
 # Training iterations
-def trainIters(encoder, decoder, n_iters, recurrent_unit, attention, train_batches, dev_batches, index2word, directory, prefix, print_every=1000, plot_every=100, learning_rate=0.01):
+def trainIters(encoder, decoder, n_iters, recurrent_unit, attention, train_batches, dev_batches, index2word, directory, prefix, print_every=1000, plot_every=100, learning_rate=0.01, use_adam = False):
     plot_losses = []
     print_loss_total = 0  # Reset every print_every
     plot_loss_total = 0  # Reset every plot_every
 
     # Training with stochastic gradient descent
-    encoder_optimizer = optim.SGD(encoder.parameters(), lr=learning_rate)
-    decoder_optimizer = optim.SGD(decoder.parameters(), lr=learning_rate)
+    if use_adam:
+        encoder_optimizer = optim.Adam(encoder.parameters(), lr=learning_rate)
+        decoder_optimizer = optim.Adam(decoder.parameters(), lr=learning_rate)
+    else:
+        encoder_optimizer = optim.SGD(encoder.parameters(), lr=learning_rate)
+        decoder_optimizer = optim.SGD(decoder.parameters(), lr=learning_rate)
     num_pairs = len(train_batches)
 
     training_pairs = [random.choice(train_batches)
