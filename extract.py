@@ -8,6 +8,9 @@
 import sys
 
 import torch
+
+torch.set_printoptions(threshold=float("inf"), precision=8)
+
 import pandas as pd
 
 from models import EncoderRNN, DecoderRNN
