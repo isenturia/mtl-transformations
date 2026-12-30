@@ -8,15 +8,15 @@
 
 # Runs extract.py on one trained model: saves the .test CSV and prints
 # .test and .gen accuracy. Pass the dataset and the run number, e.g.:
-#   sbatch jobs/extract.sh passive 0
+#   sbatch jobs/extract.sh passive 512 taskdec_adam_0
 
 DATASET=$1
-RUN=$2
+HIDDEN=$2
+RUN=$3
 
 module reset
 module load miniconda
 conda activate mtl
 
 cd ~/mtl-transformations
-
-python -u extract.py models/${DATASET}_GRU_0_0.001_256_${RUN} $DATASET
+python -u extract.py models/${DATASET}_GRU_0_0.001_${HIDDEN}_${RUN} $DATASET $HIDDEN

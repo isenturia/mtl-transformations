@@ -47,10 +47,15 @@ EOS_tokenB = 2 # For PASSIVE
 prefix = sys.argv[1] 
 directory = "models/" + sys.argv[2] + "_" + sys.argv[3] + "_" + sys.argv[4] + "_" + sys.argv[5] + "_" + sys.argv[6]
 
-# Optional 7th argument "taskdec": give the task word to the decoder, not the encoder
-task_to_decoder = len(sys.argv) > 7 and sys.argv[7] == "taskdec"
+# Optional argument "taskdec": give the task word to the decoder, not the encoder
+task_to_decoder = "taskdec" in sys.argv[7:]
 if task_to_decoder:
     directory = directory + "_taskdec"
+
+# Optional argument "adam": use Adam instead of SGD optimization
+use_adam = "adam" in sys.argv[7:]
+if use_adam:
+    directory = directory + "_adam"
 
 datadir = "data/"
 
@@ -282,13 +287,13 @@ if __name__ == "__main__":
 
     if recurrent_unit == "SRN":
         # Default learning rate: 0.001
-        trainIters(encoder1, decoder1, 10000000, recurrent_unit, attention, train_batches, dev_batches, index2word, directory, prefix, print_every=1000, learning_rate=manual_lr)
+        trainIters(encoder1, decoder1, 10000000, recurrent_unit, attention, train_batches, dev_batches, index2word, directory, prefix, print_every=1000, learning_rate=manual_lr, use_adam = use_adam)
     elif attention == 2:
         # Default learning rate: 0.005
-        trainIters(encoder1, decoder1, 10000000, recurrent_unit, attention, train_batches, dev_batches, index2word, directory, prefix, print_every=1000, learning_rate=manual_lr)
+        trainIters(encoder1, decoder1, 10000000, recurrent_unit, attention, train_batches, dev_batches, index2word, directory, prefix, print_every=1000, learning_rate=manual_lr, use_adam = use_adam)
     else:
         # Default learning rate: 0.01
-        trainIters(encoder1, decoder1, 10000000, recurrent_unit, attention, train_batches, dev_batches, index2word, directory, prefix, print_every=1000, learning_rate=manual_lr)
+        trainIters(encoder1, decoder1, 10000000, recurrent_unit, attention, train_batches, dev_batches, index2word, directory, prefix, print_every=1000, learning_rate=manual_lr, use_adam = use_adam)
 
     print("done training")
 

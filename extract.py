@@ -15,7 +15,7 @@ from evaluation import evaluate, logits_to_sentence
 
 model_dir = sys.argv[1]
 prefix = sys.argv[2]
-hidden_size = 256
+hidden_size = int(sys.argv[3])
 MAX_LENGTH = 30
 
 # Models trained with "taskdec" give the task word to the decoder, not the encoder
